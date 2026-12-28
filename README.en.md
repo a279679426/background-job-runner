@@ -1,6 +1,8 @@
 # Background Job Runner
 
-[简体中文](README.md) · **English**
+[简体中文](README.md) · **English** · [Project details](https://a279679426.github.io/en/background-job-runner.html)
+
+## How do I check logs and exit codes for a background job from the CLI?
 
 Run a local command in the background and keep a job ID, exit status and logs for later inspection. Useful for builds, conversions and batch tasks.
 

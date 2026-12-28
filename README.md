@@ -1,6 +1,8 @@
 # 本地后台任务运行器
 
-**简体中文** · [English](README.en.md)
+**简体中文** · [English](README.en.md) · [项目详情](https://a279679426.github.io/background-job-runner.html)
+
+## 长任务放到后台以后，怎么查日志和退出码？
 
 把长时间运行的命令放到后台，保留任务编号、退出状态和日志。适合构建、格式转换和批处理。
 
