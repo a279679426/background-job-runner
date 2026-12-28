@@ -1,15 +1,29 @@
-# background-job-runner
+# Background Job Runner
 
-English · [简体中文](README.md)
+[简体中文](README.md) · **English**
 
-**Local background-job workflow.**
+Run a local command in the background and keep a job ID, exit status and logs for later inspection. Useful for builds, conversions and batch tasks.
 
-Use the Skill and job-control script to inspect the local background task workflow.
+```mermaid
+flowchart LR
+  A["Start command"] --> B["Job ID"] --> C["Status and logs"] --> D["Exit code"]
+```
 
-## Getting started
+## Quick start
 
-Read the Skill's usage and supported commands before starting a job.
+Use Python 3 to start a short job that prints hello.
 
-## Project entry point
+```sh
+python3 scripts/jobctl.py start --name hello --timeout-seconds 30 -- python3 -c 'print("hello")'
+python3 scripts/jobctl.py list
+```
 
-[SKILL.md](SKILL.md)
+Replace JOB_ID in `python3 scripts/jobctl.py status JOB_ID` with the returned identifier. Inspect the exit code and read output with `python3 scripts/jobctl.py tail JOB_ID`.
+
+## Usage notes
+
+Metadata defaults to `~/.codex/background-jobs`. Arguments are recorded, so keep credentials out of commands. Leave interactive work in the foreground.
+
+## Files and resources
+
+[scripts/jobctl.py](scripts/jobctl.py) · [SKILL.md](SKILL.md)

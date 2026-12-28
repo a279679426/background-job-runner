@@ -1,17 +1,29 @@
-# 后台任务运行器 Skill / background-job-runner
+# 本地后台任务运行器
 
-简体中文 · [English](README.en.md)
+**简体中文** · [English](README.en.md)
 
-**将长时间本地任务的启动、状态查询和结果整理写成 Codex 工作流。**
+把长时间运行的命令放到后台，保留任务编号、退出状态和日志。适合构建、格式转换和批处理。
 
-Local background-job workflow.
+```mermaid
+flowchart LR
+  A["启动命令"] --> B["任务编号"] --> C["状态与日志"] --> D["退出码"]
+```
 
-配套脚本用于管理后台任务的生命周期。
+## 快速开始
 
-## 项目入口
+在可使用 Python 3 的终端运行一个只打印 hello 的短任务。
 
-[SKILL.md](SKILL.md)
+```sh
+python3 scripts/jobctl.py start --name hello --timeout-seconds 30 -- python3 -c 'print("hello")'
+python3 scripts/jobctl.py list
+```
 
-## 当前范围
+把返回的任务编号代入  `python3 scripts/jobctl.py status JOB_ID` 查看退出码，再执行 `python3 scripts/jobctl.py tail JOB_ID` 读取输出。
 
-本地工作流。
+## 使用说明
+
+任务信息默认保存在 `~/.codex/background-jobs`。命令参数会写入记录，避免传入凭据。需要交互确认的操作留在前台。
+
+## 相关文件
+
+[scripts/jobctl.py](scripts/jobctl.py) · [SKILL.md](SKILL.md)
