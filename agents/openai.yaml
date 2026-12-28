@@ -1,0 +1,4 @@
+interface:
+  display_name: "后台任务运行器"
+  short_description: "把耗时且可脚本化的任务交给本机后台执行，避免模型反复轮询。"
+  default_prompt: "将适合脚本化的耗时工作作为可追踪后台任务运行，并在我询问时读取一次状态与结果。"
